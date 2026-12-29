@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: StatScore
+## Notes: Lightweight item stat score & upgrade comparison in tooltips for WotLK 3.3.5a
+## Author: prosgarz35
+## Version: 1.0
+
+StatScore.lua
