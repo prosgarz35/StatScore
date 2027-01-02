@@ -72,21 +72,25 @@ local function OnTooltipSetItem(tooltip)
 		if mh and select(9, GetItemInfo(mh)) == "INVTYPE_2HWEAPON" then slots = SLOT_MAP.INVTYPE_WEAPON end
 	end
 
-	-- Compare against equipped slot(s): sum MH+OH for 2H staff, min for rings/trinkets
-	local eqScore, isEquipped
+	-- Compare against equipped slot(s): sum MH+OH for 2H staff, both slots for rings/trinkets
+	local eqScore, isEquipped, diffs
 	for i = 1, #slots do
 		local eqLink = GetInventoryItemLink("player", slots[i])
 		if eqLink == link then isEquipped = true; break end
 		local s = ScoreItem(eqLink)
 		if slots.sum then
 			eqScore = (eqScore or 0) + s
-		elseif not eqScore or s < eqScore then
+		elseif #slots > 1 then
+			diffs = diffs and (diffs .. " /" .. FormatDiff(score, s)) or FormatDiff(score, s)
+		else
 			eqScore = s
 		end
 	end
 
 	local line = string.format("|cFFFFD100StatScore (Holy):|r %.1f", score)
-	if not isEquipped and eqScore then line = line .. FormatDiff(score, eqScore) end
+	if not isEquipped then
+		if diffs then line = line .. diffs elseif eqScore then line = line .. FormatDiff(score, eqScore) end
+	end
 	tooltip.statScoreDone = true
 	tooltip:AddLine(line)
 	tooltip:Show()
