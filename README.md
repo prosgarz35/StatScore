@@ -6,12 +6,12 @@ Lightweight, single-file item stat scorer and upgrade comparator for **World of 
 
 ## Features
 
-- **Tooltip stat score**: adds `StatScore (Holy): <score>` to `GameTooltip` and `ItemRefTooltip` (chat item links).
-- **Live upgrade comparison**: shows absolute and percentage difference against your currently equipped item(s), e.g. `(+20.0, +20%)` in green, `(-10.0, -10%)` in red, or `(=)` in gray.
+- **Tooltip stat score**: adds `StatScore (Holy): <score>` to `GameTooltip`, `ItemRefTooltip` (chat item links), and comparison tooltips (`ShoppingTooltip1` / `ShoppingTooltip2`).
+- **Live upgrade comparison**: shows the score difference against your currently equipped item(s), e.g. `(+20.0)` in green, `(-10.0)` in red, or `(=)` in gray.
 - **Smart slot handling**:
   - Compares 2H staves (`INVTYPE_2HWEAPON`) against the **sum** of equipped Main Hand + Off-Hand (`slots 16 + 17`).
   - Compares off-hands (`INVTYPE_HOLDABLE`) against your equipped 2H staff when holding a staff (no false positive against empty slot 17).
-  - Compares rings and trinkets against both equipped slots at once (e.g. `(+12.0, +16%) / (-5.0, -6%)`).
+  - Compares rings and trinkets against both equipped slots at once (e.g. `(+12.0) / (-5.0)`).
   - Excludes non-Priest ranged weapons (`INVTYPE_RANGED`) and shields (`INVTYPE_SHIELD`); includes wands (`INVTYPE_RANGEDRIGHT`).
 - **Locale-independent & zero-overhead**: uses native `GetItemStats` with a reused wiped table (`0` dependencies, `0` `SavedVariables`, no tooltip text parsing).
 - **Duplicate-line guard**: prevents duplicate tooltip lines on double `OnTooltipSetItem` triggers and resizes `ItemRefTooltip` via `tooltip:Show()`.

@@ -51,13 +51,12 @@ local function FormatDiff(score, eqScore)
 	local diff = score - eqScore
 	if diff <= 0.05 and diff >= -0.05 then return " |cFFAAAAAA(=)|r" end
 	local color = diff > 0 and "00FF00" or "FF3333"
-	local pct = eqScore > 0 and string.format(", %+.0f%%", (diff / eqScore) * 100) or ""
-	return string.format(" |cFF%s(%+.1f%s)|r", color, diff, pct)
+	return string.format(" |cFF%s(%+.1f)|r", color, diff)
 end
 
-local function OnTooltipSetItem(tooltip)
+local function OnTooltipSetItem(tooltip, link)
 	if tooltip.statScoreDone then return end
-	local _, link = tooltip:GetItem()
+	if not link then _, link = tooltip:GetItem() end
 	if not link then return end
 	local _, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
 	local slots = equipLoc and SLOT_MAP[equipLoc]
@@ -100,7 +99,11 @@ local function OnTooltipCleared(tooltip)
 	tooltip.statScoreDone = nil
 end
 
-for _, tt in ipairs({ GameTooltip, ItemRefTooltip }) do
+for _, tt in ipairs({ GameTooltip, ItemRefTooltip, ShoppingTooltip1, ShoppingTooltip2 }) do
 	tt:HookScript("OnTooltipSetItem", OnTooltipSetItem)
 	tt:HookScript("OnTooltipCleared", OnTooltipCleared)
 end
+-- SetAuctionItem in 3.3.5a may skip OnTooltipSetItem or return nil from GetItem()
+hooksecurefunc(GameTooltip, "SetAuctionItem", function(tt, ahType, index)
+	OnTooltipSetItem(tt, GetAuctionItemLink(ahType, index))
+end)
